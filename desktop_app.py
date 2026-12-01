@@ -682,9 +682,93 @@ def run_smoke_test() -> int:
             db.close()
 
 
+def run_uninstall() -> int:
+    import ctypes
+    import subprocess
+    import winreg
+
+    MB_YESNO = 0x04
+    MB_ICONQUESTION = 0x20
+    MB_ICONINFORMATION = 0x40
+    IDYES = 6
+
+    ans = ctypes.windll.user32.MessageBoxW(
+        0,
+        f"Deseja desinstalar o {APP_NAME} v{APP_VERSION}?\n\n"
+        "Seus hinos e projetos salvos em %LOCALAPPDATA%\\HinarioStudio serão preservados com segurança.",
+        f"Desinstalar {APP_NAME}",
+        MB_YESNO | MB_ICONQUESTION,
+    )
+    if ans != IDYES:
+        return 0
+
+    install_dir = os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, "frozen", False) else ""
+
+    # Remove Desktop & Start Menu shortcuts
+    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+    appdata = os.environ.get("APPDATA", "")
+    start_menu_dir = os.path.join(appdata, "Microsoft", "Windows", "Start Menu", "Programs", "Hinário Studio")
+    for p in (
+        os.path.join(desktop, "Hinário Studio.lnk"),
+        os.path.join(start_menu_dir, "Hinário Studio.lnk"),
+        os.path.join(start_menu_dir, "Desinstalar Hinário Studio.lnk"),
+    ):
+        try:
+            if os.path.isfile(p):
+                os.remove(p)
+        except OSError:
+            pass
+    try:
+        if os.path.isdir(start_menu_dir):
+            os.rmdir(start_menu_dir)
+    except OSError:
+        pass
+
+    # Remove HKCU registry keys (Uninstall + .hstudio association)
+    def del_tree(root, subkey):
+        try:
+            with winreg.OpenKey(root, subkey, 0, winreg.KEY_ALL_ACCESS) as k:
+                while True:
+                    try:
+                        child = winreg.EnumKey(k, 0)
+                        del_tree(root, f"{subkey}\\{child}")
+                    except OSError:
+                        break
+            winreg.DeleteKey(root, subkey)
+        except OSError:
+            pass
+
+    del_tree(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Uninstall\HinarioStudio")
+    del_tree(winreg.HKEY_CURRENT_USER, r"Software\Classes\.hstudio")
+    del_tree(winreg.HKEY_CURRENT_USER, r"Software\Classes\HinarioStudio.Project")
+
+    try:
+        ctypes.windll.shell32.SHChangeNotify(0x08000000, 0x0000, None, None)
+    except Exception:
+        pass
+
+    # Schedule delayed removal of install directory after executable exits
+    if install_dir and os.path.isdir(install_dir) and "hinariostudio" in install_dir.lower():
+        CREATE_NO_WINDOW = 0x08000000
+        subprocess.Popen(
+            ["cmd.exe", "/c", f'ping 127.0.0.1 -n 3 >nul & rmdir /s /q "{install_dir}"'],
+            creationflags=CREATE_NO_WINDOW,
+        )
+
+    ctypes.windll.user32.MessageBoxW(
+        0,
+        f"{APP_NAME} foi desinstalado com sucesso.",
+        f"Desinstalar {APP_NAME}",
+        MB_ICONINFORMATION,
+    )
+    return 0
+
+
 def main():
     if "--smoke-test" in sys.argv:
         sys.exit(run_smoke_test())
+    if "--uninstall" in sys.argv:
+        sys.exit(run_uninstall())
 
     initial_holder = {}
     for arg in sys.argv[1:]:
