@@ -1,0 +1,19 @@
+# Python / PyInstaller build artifacts
+__pycache__/
+*.pyc
+*.pyo
+build/
+dist/
+*.spec
+
+# Databases & local user files
+database.sqlite
+database.sqlite-shm
+database.sqlite-wal
+*.hstudio
+
+# Node / OS
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

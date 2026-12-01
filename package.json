@@ -1,0 +1,21 @@
+{
+  "name": "hinario_studio",
+  "version": "2.3.7",
+  "description": "Hinário Studio — Editor Editorial P&B estilo InDesign com Camadas, Caixas Livres, Cabeçalho/Rodapé Dinâmicos e Projetos Exclusivos .hstudio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:exe": "python build_exe.py"
+  },
+  "keywords": [
+    "hinario",
+    "diagramacao",
+    "editorial",
+    "indesign",
+    "wysiwyg",
+    "pdf",
+    "hstudio"
+  ],
+  "author": "Douglas Vieira",
+  "license": "MIT"
+}

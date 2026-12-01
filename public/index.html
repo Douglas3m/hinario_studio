@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hinário Studio v2.3.7 | Diagramação Editorial P&amp;B</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css?v=2.3.7">
+</head>
+<body class="studio-body" data-left-open="true" data-right-open="true">
+
+  <!-- ======================================================================== -->
+  <!-- 1. FAIXA SUPERIOR: MENUS ESTILO INDESIGN + DOCUMENTO ATIVO + AÇÕES       -->
+  <!-- ======================================================================== -->
+  <header class="studio-menubar no-print">
+    <div class="menubar-left">
+      <span class="studio-brand" title="Hinário Studio v2.3.7 — Design Editorial Suíço P&B">
+        <img src="logo.png" alt="" width="16" height="16" style="border-radius:3px;display:block;">
+        <strong>HINÁRIO</strong><span>STUDIO</span>
+      </span>
+
+      <nav class="id-menus" aria-label="Menu Principal Editorial">
+        <!-- MENU ARQUIVO -->
+        <div class="id-menu-wrap">
+          <button type="button" class="id-menu-trigger" data-menu="menu-arquivo" aria-expanded="false">Arquivo</button>
+          <div class="id-menu-dropdown" id="menu-arquivo" hidden>
+            <button type="button" class="id-menu-item" id="mi-novo-projeto"><span>📘 Novo Projeto / Livro…</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-abrir-hstudio"><span>📂 Abrir Projeto (.hstudio)…</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-salvar-hstudio"><span>💾 Salvar Projeto (.hstudio)</span><kbd>Ctrl+Shift+S</kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-novo-hino"><span>+ Novo Hino Solto</span><kbd>Alt+N</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-abrir-acervo"><span>📚 Abrir / Alternar Acervo</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-salvar-hino"><span>💾 Salvar no SQLite</span><kbd>Ctrl+S</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-duplicar-atual"><span>⎘ Duplicar Hino Atual</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-exportar-json"><span>↓ Exportar Backup (.json)</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-importar-json"><span>↑ Importar Backup (.json)</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-imprimir"><span>🖨️ Imprimir Página Atual (PDF)</span><kbd>Ctrl+P</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-imprimir-projeto"><span>📖 Imprimir Projeto Completo (Livro PDF)</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-fechar-doc"><span>✕ Fechar Projeto / Arquivo</span><kbd>Alt+W</kbd></button>
+          </div>
+        </div>
+
+        <!-- MENU EDITAR -->
+        <div class="id-menu-wrap">
+          <button type="button" class="id-menu-trigger" data-menu="menu-editar" aria-expanded="false">Editar</button>
+          <div class="id-menu-dropdown" id="menu-editar" hidden>
+            <button type="button" class="id-menu-item" id="mi-undo"><span>↶ Desfazer</span><kbd>Ctrl+Z</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-redo"><span>↷ Refazer</span><kbd>Ctrl+Y</kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-colar-letra"><span>⚡ Colar Letra Inteligente…</span><kbd>Ctrl+Shift+V</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-add-bloco"><span>+ Adicionar Bloco no Fluxo</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-tool-freebox"><span>[T] Desenhar Caixa Livre na Folha</span><kbd>T</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-nova-camada"><span>📚 + Nova Camada</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-toggle-num"><span># Alternar Numeração de Estrofes</span><kbd></kbd></button>
+          </div>
+        </div>
+
+        <!-- MENU LAYOUT -->
+        <div class="id-menu-wrap">
+          <button type="button" class="id-menu-trigger" data-menu="menu-layout" aria-expanded="false">Layout</button>
+          <div class="id-menu-dropdown" id="menu-layout" hidden>
+            <button type="button" class="id-menu-item" id="mi-auto-fit"><span>⚡ Auto-Equilibrar na Página</span><kbd>Ctrl+Shift+F</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-cabecalho-rodape"><span>⬒ Personalizar Cabeçalho &amp; Rodapé…</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item preset-btn" data-preset="a5-classico"><span>◫ Preset: A5 Duplo Clássico</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item preset-btn" data-preset="a4-grande"><span>▯ Preset: A4 Letra Grande</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item preset-btn" data-preset="a5-2col"><span>◫ Preset: A5 Compacto (2 Col)</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item preset-btn" data-preset="a4-paisagem-3col"><span>▭ Preset: Paisagem (3 Col)</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-margem-espiral"><span>📎 Aplicar Folga Encadernação (Esq+)</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-salvar-padrao"><span>★ Salvar Layout como Padrão</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-limpar-padrao"><span>↺ Restaurar Padrão de Fábrica</span><kbd></kbd></button>
+          </div>
+        </div>
+
+        <!-- MENU VISUALIZAR -->
+        <div class="id-menu-wrap">
+          <button type="button" class="id-menu-trigger" data-menu="menu-visualizar" aria-expanded="false">Visualizar</button>
+          <div class="id-menu-dropdown" id="menu-visualizar" hidden>
+            <button type="button" class="id-menu-item" id="mi-toggle-guides"><span>⊞ Alternar Guias de Margem</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-toggle-layers"><span>📚 Painel de Camadas</span><kbd>F7</kbd></button>
+            <button type="button" class="id-menu-item" id="mi-toggle-left"><span>◧ Alternar Painel Acervo</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" id="mi-toggle-right"><span>◨ Alternar Inspetor</span><kbd></kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" id="mi-focus-mode"><span>⛶ Tela Cheia / Ocultar Painéis</span><kbd>Tab</kbd></button>
+            <div class="id-menu-sep"></div>
+            <button type="button" class="id-menu-item" data-zoom-set="auto"><span>🔍 Zoom: Ajustar à Mesa</span><kbd>Ctrl+0</kbd></button>
+            <button type="button" class="id-menu-item" data-zoom-set="fit-width"><span>↔ Zoom: Ajustar à Largura</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" data-zoom-set="1"><span>🔍 Zoom: 100% Real</span><kbd>Ctrl+1</kbd></button>
+            <button type="button" class="id-menu-item" data-zoom-set="1.5"><span>🔍 Zoom: 150%</span><kbd></kbd></button>
+            <button type="button" class="id-menu-item" data-zoom-set="2"><span>🔍 Zoom: 200%</span><kbd></kbd></button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="menubar-center">
+      <button type="button" id="project-active-pill" class="project-active-pill" hidden title="Projeto aberto — clique para gerenciar páginas e salvar .hstudio"></button>
+      <span id="doc-title-pill" class="doc-title-pill" title="Documento aberto na mesa de trabalho">NOVO HINO</span>
+      <span id="doc-dirty-pill" class="doc-dirty-pill" hidden>● não salvo</span>
+      <button type="button" id="btn-close-active-doc" class="doc-close-btn" title="Fechar projeto ou arquivo aberto (Alt+W)" aria-label="Fechar projeto ou arquivo aberto">✕</button>
+    </div>
+
+    <div class="menubar-right">
+      <div class="tb-seg" role="group" aria-label="Desfazer e Refazer">
+        <button type="button" id="btn-undo" class="tb-btn" title="Desfazer (Ctrl+Z)" disabled>↶</button>
+        <button type="button" id="btn-redo" class="tb-btn" title="Refazer (Ctrl+Y)" disabled>↷</button>
+      </div>
+      <button type="button" id="btn-salvar-hino" class="tb-btn tb-primary" title="Salvar no SQLite (Ctrl+S)">💾 Salvar</button>
+      <button type="button" id="btn-print-stage" class="tb-btn" title="Imprimir / Gerar PDF (Ctrl+P)">🖨️ PDF</button>
+
+      <div class="id-menu-wrap">
+        <button type="button" class="tb-btn id-menu-trigger" data-menu="menu-conta" aria-expanded="false" title="Conta e Usuários">
+          👤 <span id="user-display-name">douglas</span> ▾
+        </button>
+        <div class="id-menu-dropdown id-menu-dropdown-right" id="menu-conta" hidden>
+          <button type="button" class="id-menu-item" id="btn-abrir-modal-conta"><span>⚙ Minha Senha &amp; Usuários</span></button>
+          <div class="id-menu-sep"></div>
+          <button type="button" class="id-menu-item" id="btn-logout"><span>⎋ Encerrar Sessão</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================== -->
+  <!-- 2. FAIXA CONTEXTUAL COMPACTA (ZERO SCROLL — POPOVERS SOB DEMANDA)        -->
+  <!-- ======================================================================== -->
+  <div class="studio-controlbar no-print" id="studio-controlbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Barra de Propriedades Rápidas">
+    <!-- Grupo 1: Menus Popover Sob Demanda (Página, Tipografia, Formatação) -->
+    <div class="cb-group" role="group" aria-label="Configurações rápidas">
+      <button type="button" id="btn-pop-pagina" class="tb-btn cb-pop-trigger" popovertarget="pop-pagina" aria-expanded="false" title="Papel, Colunas e Presets da Página">
+        <span>📄</span>
+        <span id="cb-page-summary">A5×2 · 1C</span>
+        <span class="cb-caret" aria-hidden="true">▾</span>
+      </button>
+
+      <button type="button" id="btn-pop-tipografia" class="tb-btn cb-pop-trigger" popovertarget="pop-tipografia" aria-expanded="false" title="Fonte, Título, Letra, Entrelinha e Espaçamento">
+        <span>Aa</span>
+        <span id="cb-typo-summary">Cinzel · 11pt</span>
+        <span class="cb-caret" aria-hidden="true">▾</span>
+      </button>
+
+      <button type="button" id="btn-pop-formatar" class="tb-btn cb-pop-trigger" popovertarget="pop-formatar" aria-expanded="false" title="Negrito, Sublinhado, Sobrescrito e Alinhamento">
+        <strong>B</strong>
+        <span>Formatar</span>
+        <span class="cb-caret" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
+    <span class="cb-sep" role="separator" aria-orientation="vertical"></span>
+
+    <!-- Grupo 2: Ações Essenciais (1 Clique) -->
+    <div class="cb-group" role="group" aria-label="Ações de criação e ajuste">
+      <button type="button" id="btn-tool-freebox" class="tb-btn" aria-pressed="false" title="Ferramenta Caixa Livre (tecla T): clique e arraste na folha">[T] Caixa Livre</button>
+      <button type="button" id="btn-stage-auto-fit" class="tb-btn tb-accent" title="Auto-Equilibrar na Página (Ctrl+Shift+F)">⚡ Auto-Fit</button>
+      <button type="button" id="btn-open-colar-modal" class="tb-btn" title="Colar Letra Bruta Inteligente (Ctrl+Shift+V)">📋 Colar</button>
+    </div>
+
+    <span class="cb-sep" role="separator" aria-orientation="vertical"></span>
+
+    <!-- Grupo 3: Zoom Compacto -->
+    <div class="cb-group cb-group-zoom" role="group" aria-label="Zoom da mesa de trabalho">
+      <div class="tb-seg">
+        <button type="button" id="btn-cb-zoom-out" class="tb-btn" aria-label="Reduzir Zoom" title="Reduzir Zoom (Ctrl+-)">−</button>
+        <span id="cb-zoom-readout" class="tb-readout" style="min-width: 44px;">Auto</span>
+        <button type="button" id="btn-cb-zoom-in" class="tb-btn" aria-label="Ampliar Zoom" title="Ampliar Zoom (Ctrl++)">+</button>
+        <button type="button" id="btn-cb-zoom-fit" class="tb-btn" aria-label="Ajustar folha à mesa" title="Ajustar Folha à Mesa (Ctrl+0)">⊡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPOVER 1: PÁGINA, PAPEL, COLUNAS & PRESETS -->
+  <div id="pop-pagina" popover="auto" class="cb-popover no-print" aria-label="Configuração de Página">
+    <div class="cb-pop-header">
+      <span>📄 PÁGINA &amp; COLUNAS</span>
+      <button type="button" class="tb-btn tb-xs" popovertarget="pop-pagina" popovertargetaction="hide" aria-label="Fechar painel de página">✕</button>
+    </div>
+    <div class="cb-pop-section">
+      <span class="cb-pop-label">Formato do Papel</span>
+      <div class="tb-seg cb-pop-full-seg">
+        <button type="button" id="btn-stage-paper-a4" class="tb-btn" title="A4 Retrato (210×297mm)">▯ A4</button>
+        <button type="button" id="btn-stage-paper-a4-paisagem" class="tb-btn" title="A4 Paisagem (297×210mm)">▭ Paisagem</button>
+        <button type="button" id="btn-stage-paper-a5" class="tb-btn is-active" title="A5 Duplo na A4 (2× cópias)">◫ A5×2</button>
+      </div>
+    </div>
+    <div class="cb-pop-section">
+      <span class="cb-pop-label">Colunas do Corpo</span>
+      <div class="tb-seg cb-pop-full-seg">
+        <button type="button" id="btn-stage-col-1" class="tb-btn is-active" title="1 Coluna">1 Coluna</button>
+        <button type="button" id="btn-stage-col-2" class="tb-btn" title="2 Colunas">2 Colunas</button>
+        <button type="button" id="btn-stage-col-3" class="tb-btn" title="3 Colunas">3 Colunas</button>
+      </div>
+    </div>
+    <div class="cb-pop-section">
+      <span class="cb-pop-label">Presets Rápidos</span>
+      <div class="insp-presets-grid">
+        <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a5-classico">◫ A5 Clássico</button>
+        <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a4-grande">▯ A4 Grande</button>
+        <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a5-2col">◫ A5 2 Col</button>
+        <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a4-paisagem-3col">▭ Pais. 3 Col</button>
+      </div>
+    </div>
+    <div class="cb-pop-section" style="border-top: 1px solid var(--ui-border); padding-top: 8px;">
+      <button type="button" id="btn-pop-open-hf" class="tb-btn tb-accent" style="width: 100%;">⬒ Personalizar Cabeçalho &amp; Rodapé…</button>
+    </div>
+  </div>
+
+  <!-- POPOVER 2: TIPOGRAFIA & RITMO -->
+  <div id="pop-tipografia" popover="auto" class="cb-popover cb-popover-wide no-print" aria-label="Tipografia e Espaçamento">
+    <div class="cb-pop-header">
+      <span>Aa TIPOGRAFIA &amp; RITMO</span>
+      <button type="button" class="tb-btn tb-xs" popovertarget="pop-tipografia" popovertargetaction="hide" aria-label="Fechar painel de tipografia">✕</button>
+    </div>
+    <div class="cb-pop-section">
+      <label class="cb-pop-label" for="cb-font-select">Família da Fonte</label>
+      <select id="cb-font-select" class="studio-select" title="Fonte tipográfica da folha">
+        <optgroup label="Serifadas Clássicas">
+          <option value="'Cinzel', serif" selected>Cinzel</option>
+          <option value="'Times New Roman', Times, serif">Times New Roman</option>
+          <option value="'Georgia', serif">Georgia</option>
+          <option value="'Garamond', serif">Garamond</option>
+          <option value="'Palatino Linotype', 'Book Antiqua', Palatino, serif">Palatino</option>
+          <option value="'Cambria', serif">Cambria</option>
+          <option value="'Baskerville', serif">Baskerville</option>
+          <option value="'Playfair Display', serif">Playfair Display</option>
+        </optgroup>
+        <optgroup label="Sans-Serif Suíço">
+          <option value="'Helvetica Neue', Helvetica, Arial, sans-serif">Helvetica / Arial</option>
+          <option value="'Segoe UI', -apple-system, sans-serif">Segoe UI</option>
+          <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+          <option value="'Calibri', sans-serif">Calibri</option>
+          <option value="'Verdana', sans-serif">Verdana</option>
+          <option value="'Inter', sans-serif">Inter</option>
+          <option value="'Roboto', sans-serif">Roboto</option>
+        </optgroup>
+        <optgroup label="Monospaçada">
+          <option value="'Consolas', 'Courier New', monospace">Consolas</option>
+          <option value="'Courier New', Courier, monospace">Courier New</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="cb-pop-grid-2">
+      <div class="cb-pop-section">
+        <span class="cb-pop-label">Título (pt)</span>
+        <div class="tb-seg cb-pop-full-seg" title="Tamanho do Título (pt)">
+          <button type="button" id="btn-stage-titulo-dec" class="tb-btn">T−</button>
+          <span id="stage-titulo-badge" class="tb-readout">14.0</span>
+          <button type="button" id="btn-stage-titulo-inc" class="tb-btn">T+</button>
+        </div>
+      </div>
+      <div class="cb-pop-section">
+        <span class="cb-pop-label">Letra (pt)</span>
+        <div class="tb-seg cb-pop-full-seg" title="Tamanho da Letra (pt)">
+          <button type="button" id="btn-stage-font-dec" class="tb-btn">A−</button>
+          <span id="stage-font-badge" class="tb-readout">11.0</span>
+          <button type="button" id="btn-stage-font-inc" class="tb-btn">A+</button>
+        </div>
+      </div>
+      <div class="cb-pop-section">
+        <span class="cb-pop-label">Entrelinha (LH)</span>
+        <div class="tb-seg cb-pop-full-seg" title="Entrelinha (Line-Height)">
+          <button type="button" id="btn-stage-lh-dec" class="tb-btn">LH−</button>
+          <span id="stage-lh-badge" class="tb-readout">1.45</span>
+          <button type="button" id="btn-stage-lh-inc" class="tb-btn">LH+</button>
+        </div>
+      </div>
+      <div class="cb-pop-section">
+        <span class="cb-pop-label">Espaço Blocos (mm)</span>
+        <div class="tb-seg cb-pop-full-seg" title="Espaço entre Blocos (mm)">
+          <button type="button" id="btn-stage-gap-dec" class="tb-btn">GAP−</button>
+          <span id="stage-gap-badge" class="tb-readout">5.5</span>
+          <button type="button" id="btn-stage-gap-inc" class="tb-btn">GAP+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPOVER 3: FORMATAÇÃO DE TEXTO & ALINHAMENTO -->
+  <div id="pop-formatar" popover="auto" class="cb-popover no-print" aria-label="Formatação de Texto e Alinhamento">
+    <div class="cb-pop-header">
+      <span>B FORMATAÇÃO &amp; ALINHAMENTO</span>
+      <button type="button" class="tb-btn tb-xs" popovertarget="pop-formatar" popovertargetaction="hide" aria-label="Fechar painel de formatação">✕</button>
+    </div>
+    <div class="cb-pop-section">
+      <span class="cb-pop-label">Estilo (selecione texto na folha)</span>
+      <div class="tb-seg cb-pop-full-seg">
+        <button type="button" id="btn-grifo-negrito" class="tb-btn" title="Negrito (Ctrl+B)"><strong>B</strong></button>
+        <button type="button" id="btn-grifo-sublinhado" class="tb-btn" title="Sublinhado Suíço (Ctrl+U)"><u>U</u></button>
+        <button type="button" id="btn-grifo-ambos" class="tb-btn" title="Negrito + Sublinhado"><strong><u>B+U</u></strong></button>
+        <button type="button" id="btn-grifo-sobrescrito" class="tb-btn" title="Sobrescrito">X<sup>2</sup></button>
+        <button type="button" id="btn-grifo-subscrito" class="tb-btn" title="Subscrito">X<sub>2</sub></button>
+        <button type="button" id="btn-grifo-limpar" class="tb-btn" title="Limpar formatação">✕</button>
+      </div>
+    </div>
+    <div class="cb-pop-section">
+      <span class="cb-pop-label">Alinhamento do Bloco Selecionado</span>
+      <div class="tb-seg cb-pop-full-seg">
+        <button type="button" id="btn-grifo-align-left" class="tb-btn" title="Alinhar à Esquerda">⇤ Esq.</button>
+        <button type="button" id="btn-grifo-align-center" class="tb-btn" title="Centralizar">≡ Centro</button>
+        <button type="button" id="btn-grifo-align-right" class="tb-btn" title="Alinhar à Direita">⇥ Dir.</button>
+        <button type="button" id="btn-grifo-align-justify" class="tb-btn" title="Justificar">≣ Just.</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- 3. WORKSPACE DE 3 PAINÉIS: ACERVO | MESA DE TRABALHO (#2b2b2b) | INSPETOR -->
+  <!-- ======================================================================== -->
+  <main class="studio-workspace">
+
+    <!-- PAINEL ESQUERDO RECOLHÍVEL: ACERVO SQLITE + PROJETO (.hstudio) -->
+    <aside class="studio-drawer studio-drawer-left no-print" id="drawer-left" aria-label="Acervo e Projetos">
+      <div class="drawer-header">
+        <div class="drawer-left-tabs" role="tablist" aria-label="Alternar entre Acervo e Projeto">
+          <button type="button" id="tab-left-acervo" class="drawer-tab-btn is-active" data-left-tab="acervo" role="tab" aria-selected="true">📚 Acervo (<span id="acervo-total-count">0</span>)</button>
+          <button type="button" id="tab-left-projeto" class="drawer-tab-btn" data-left-tab="projeto" role="tab" aria-selected="false">📘 Projeto</button>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" id="btn-collapse-left" class="tb-btn tb-xs" title="Recolher Painel Esquerdo">«</button>
+        </div>
+      </div>
+
+      <!-- ABA 1: ACERVO SQLITE -->
+      <div id="left-pane-acervo" class="left-pane">
+        <div class="drawer-search">
+          <input type="search" id="acervo-search-input" class="studio-input" placeholder="Buscar nº, título, intérprete, tag…" autocomplete="off">
+          <button type="button" id="btn-limpar-busca" class="tb-btn tb-xs" title="Limpar busca">×</button>
+          <button type="button" id="btn-novo-hino" class="tb-btn tb-xs tb-primary" title="Novo Hino Solto">+ Novo</button>
+        </div>
+
+        <div id="acervo-lista-mount" class="acervo-lista" aria-label="Lista de hinos no SQLite"></div>
+      </div>
+
+      <!-- ABA 2: PROJETO / LIVRO (.hstudio) -->
+      <div id="left-pane-projeto" class="left-pane" hidden>
+        <!-- Sem projeto aberto -->
+        <div id="project-empty-state" class="project-pane-body">
+          <div class="project-hero-card">
+            <span class="swiss-badge">FORMATO EXCLUSIVO .HSTUDIO</span>
+            <h4>Projetos &amp; Livros</h4>
+            <p>Agrupe 1 hino ou um hinário inteiro (ex: <strong>ARCA</strong>) em um único arquivo <code>.hstudio</code> protegido por assinatura SHA-256 — só este Studio abre com 100% de precisão.</p>
+            <div class="project-hero-actions">
+              <button type="button" id="btn-proj-new" class="tb-btn tb-primary" style="width:100%;">📘 + Criar Novo Projeto</button>
+              <button type="button" id="btn-proj-open-file" class="tb-btn" style="width:100%;">📂 Abrir Arquivo .hstudio…</button>
+            </div>
+          </div>
+
+          <div class="project-server-section">
+            <div class="insp-subhead" style="padding: 4px 2px;">
+              <span>☁ Projetos no Servidor</span>
+              <span class="insp-pill" id="projetos-server-count">0</span>
+            </div>
+            <div id="projetos-servidor-mount" class="projetos-servidor-list"></div>
+          </div>
+        </div>
+
+        <!-- Com projeto aberto -->
+        <div id="project-active-state" class="project-pane-body" hidden>
+          <div class="project-active-card">
+            <div class="project-active-head">
+              <div style="min-width:0;">
+                <span id="proj-type-badge" class="swiss-badge">LIVRO</span>
+                <div id="proj-name-display" class="proj-name-display" title="Duplo clique para renomear o projeto">ARCA</div>
+                <div id="proj-file-preview" class="proj-file-preview">ARCA.hstudio</div>
+              </div>
+              <button type="button" id="btn-proj-close" class="tb-btn tb-xs" title="Fechar projeto e voltar ao modo solto">✕</button>
+            </div>
+
+            <div class="project-save-grid">
+              <button type="button" id="btn-proj-save-file" class="tb-btn tb-primary" style="grid-column: span 2;" title="Salvar projeto inteiro em 1 único arquivo exclusivo .hstudio">💾 Salvar Arquivo .hstudio</button>
+              <button type="button" id="btn-proj-save-server" class="tb-btn tb-xs" title="Salvar projeto também no SQLite do servidor">☁ Salvar Servidor</button>
+              <button type="button" id="btn-proj-print-all" class="tb-btn tb-xs tb-accent" title="Imprimir todas as páginas do projeto em PDF">🖨️ Imprimir Livro</button>
+            </div>
+          </div>
+
+          <div class="proj-pages-bar">
+            <span class="drawer-title">PÁGINAS (<span id="proj-pages-count">1</span>)</span>
+            <div class="drawer-header-actions">
+              <button type="button" id="btn-proj-add-page" class="tb-btn tb-xs" title="Adicionar nova página em branco">+ Pág.</button>
+              <button type="button" id="btn-proj-add-acervo" class="tb-btn tb-xs" title="Adicionar hinos já salvos no Acervo">+ Acervo</button>
+            </div>
+          </div>
+
+          <div id="proj-pages-mount" class="proj-pages-list" aria-label="Páginas do projeto"></div>
+
+          <div class="proj-bottom-bar">
+            <button type="button" id="btn-proj-open-file-2" class="tb-btn tb-xs" style="flex:1;">📂 Abrir .hstudio</button>
+            <button type="button" id="btn-proj-new-2" class="tb-btn tb-xs">+ Novo Projeto</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTRO: MESA DE TRABALHO GRAFITE (#2b2b2b) COM FOLHA FÍSICA EDITÁVEL -->
+    <section class="studio-pasteboard" id="studio-pasteboard" aria-label="Mesa de Trabalho Editorial">
+      <!-- Alerta de Estouro flutuante discreto no topo da prancheta -->
+      <div id="stage-overflow-alert" class="pasteboard-overflow-banner no-print" hidden>
+        <span>⚠️ O conteúdo excedeu 1 página</span>
+        <button type="button" id="btn-overflow-autofit" class="tb-btn tb-xs tb-primary">⚡ Auto-Equilibrar Agora</button>
+      </div>
+
+      <!-- Mini Barra Flutuante ao Selecionar Texto na Folha -->
+      <div id="floating-format-bar" class="floating-format-bar no-print" hidden role="toolbar" aria-label="Formatação rápida de seleção">
+        <button type="button" data-fmt="bold" title="Negrito (Ctrl+B)"><strong>B</strong></button>
+        <button type="button" data-fmt="underline" title="Sublinhado (Ctrl+U)"><u>U</u></button>
+        <button type="button" data-fmt="both" title="Negrito + Sublinhado"><strong><u>B+U</u></strong></button>
+        <button type="button" data-fmt="superscript" title="Sobrescrito">X<sup>2</sup></button>
+        <button type="button" data-fmt="subscript" title="Subscrito">X<sub>2</sub></button>
+        <span class="ffb-sep"></span>
+        <button type="button" data-fmt="clear" title="Limpar formato">✕</button>
+      </div>
+
+      <!-- Tela Limpa quando nenhum Projeto ou Documento está aberto (estilo InDesign) -->
+      <div id="empty-workspace-screen" class="empty-workspace-screen no-print" hidden>
+        <div class="empty-workspace-card">
+          <span class="swiss-badge">MESA DE TRABALHO LIVRE</span>
+          <h2>Nenhum projeto ou arquivo aberto</h2>
+          <p>Crie um novo projeto para salvar em arquivo exclusivo <code>.hstudio</code>, abra um arquivo existente ou escolha um hino do seu Acervo.</p>
+          <div class="empty-workspace-grid">
+            <button type="button" id="btn-empty-new-proj" class="tb-btn tb-primary">📘 + Novo Projeto (.hstudio)</button>
+            <button type="button" id="btn-empty-open-file" class="tb-btn">📂 Abrir Arquivo .hstudio…</button>
+            <button type="button" id="btn-empty-new-hino" class="tb-btn">+ Novo Hino Solto</button>
+            <button type="button" id="btn-empty-open-acervo" class="tb-btn">📚 Abrir do Acervo</button>
+          </div>
+          <div class="empty-workspace-hint">Você também pode arrastar e soltar um arquivo <code>.hstudio</code> aqui.</div>
+        </div>
+      </div>
+
+      <div class="stage-scroll-wrapper" id="stage-scroll-wrapper">
+        <div id="zoom-sizer" class="zoom-sizer">
+          <div id="optical-scale-container" class="optical-scale-container">
+
+          <!-- FOLHA FÍSICA RÍGIDA (A4 RETRATO, A4 PAISAGEM OU A5 DUPLO) -->
+          <div id="folha-fisica" class="folha-fisica" data-paper-mode="a5-duplo" data-columns="1" data-v-dist="top" data-align-corpo="left">
+
+            <!-- LINHA VISUAL DE CORTE CENTRAL (Apenas A5 Duplo, não imprimível) -->
+            <div class="linha-corte-central no-print" aria-hidden="true">
+              <span>✂ LINHA DE CORTE CENTRAL (148.5mm) ✂</span>
+            </div>
+
+            <!-- CÓPIA 1 (EDITÁVEL DIRETAMENTE NA FOLHA!) -->
+            <article class="matriz-pagina copia-esquerda" id="pagina-copia-1">
+              <header class="matriz-cabecalho" id="mount-cabecalho-1"></header>
+              <div class="corpo-lirico" id="mount-corpo-1"></div>
+              <footer class="matriz-rodape" id="mount-rodape-1"></footer>
+              <div class="free-layer" id="free-layer-1"></div>
+              <div class="smart-guide-v no-print" id="smart-guide-v" hidden></div>
+              <div class="smart-guide-h no-print" id="smart-guide-h" hidden></div>
+              <div class="draw-marquee no-print" id="draw-marquee" hidden></div>
+              <div class="transform-hud no-print" id="transform-hud" hidden></div>
+            </article>
+
+            <!-- CÓPIA 2 (ESPELHO EM TEMPO REAL NO MODO A5 DUPLO) -->
+            <article class="matriz-pagina copia-direita" id="pagina-copia-2" aria-label="Espelho automático A5 Duplo">
+              <header class="matriz-cabecalho" id="mount-cabecalho-2"></header>
+              <div class="corpo-lirico" id="mount-corpo-2"></div>
+              <footer class="matriz-rodape" id="mount-rodape-2"></footer>
+              <div class="free-layer" id="free-layer-2"></div>
+            </article>
+
+            <!-- INDICADOR VISUAL DE LIMITE FÍSICO (Não imprimível) -->
+            <div id="linha-limite-pagina" class="linha-limite-pagina no-print" hidden aria-hidden="true">
+              <span>--- LIMITE FÍSICO DA PÁGINA ---</span>
+            </div>
+
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL DIREITO RECOLHÍVEL: INSPETOR ESTILO INDESIGN -->
+    <aside class="studio-drawer studio-drawer-right no-print" id="drawer-right" aria-label="Inspetor de Propriedades">
+      <div class="drawer-header">
+        <button type="button" id="btn-collapse-right" class="tb-btn tb-xs" title="Recolher Inspetor">»</button>
+        <span class="drawer-title">INSPETOR</span>
+      </div>
+
+      <div class="inspector-scroll">
+
+        <!-- SEÇÃO 0: CAMADAS ESTILO INDESIGN (F7) -->
+        <details class="insp-section" id="insp-camadas-section" open>
+          <summary><span>Camadas</span><span class="insp-pill" id="insp-layers-count">1</span></summary>
+          <div class="insp-body layers-panel-body">
+            <div class="layers-col-head" aria-hidden="true">
+              <span title="Visibilidade">👁</span>
+              <span title="Bloquear">🔒</span>
+              <span class="layers-col-name">Camada / Objetos</span>
+              <span title="Seleção / Mover seleção">■</span>
+            </div>
+
+            <div id="layers-tree-mount" class="layers-tree" role="list" aria-label="Camadas do documento"></div>
+            <div id="layers-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+            <div class="layers-footer-bar">
+              <button type="button" id="btn-layer-add" class="tb-btn tb-xs tb-primary" title="Criar nova camada acima">+ Camada</button>
+              <button type="button" id="btn-layer-dup" class="tb-btn tb-xs" title="Duplicar camada ativa e seus blocos">⎘</button>
+              <button type="button" id="btn-layer-up" class="tb-btn tb-xs" title="Subir camada na pilha (trazer para frente)">↑</button>
+              <button type="button" id="btn-layer-down" class="tb-btn tb-xs" title="Descer camada na pilha (enviar para trás)">↓</button>
+              <button type="button" id="btn-layer-del" class="tb-btn tb-xs tb-danger" title="Excluir camada ativa">🗑</button>
+            </div>
+            <div class="layers-hint">Duplo clique renomeia • Cor troca guia • ■ move bloco p/ camada</div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 1: BLOCO SELECIONADO (ABERTO POR PADRÃO) -->
+        <details class="insp-section" id="insp-bloco-section" open>
+          <summary><span>Bloco Selecionado</span><span class="insp-pill" id="insp-bloco-badge">#1</span></summary>
+          <div class="insp-body" id="insp-bloco-body">
+            <div class="insp-row">
+              <label for="insp-bloco-layer">Camada do Bloco</label>
+              <select id="insp-bloco-layer" class="studio-select"></select>
+            </div>
+
+            <div class="insp-row">
+              <label for="insp-bloco-tipo">Tipo do Bloco</label>
+              <select id="insp-bloco-tipo" class="studio-select">
+                <option value="estrofe_numerada"># Estrofe Numerada</option>
+                <option value="estrofe_livre">≡ Estrofe Livre (Sem Nº)</option>
+                <option value="refrao">⇥ Refrão (Recuado)</option>
+                <option value="ponte">🏷️ Ponte / Rótulo</option>
+              </select>
+            </div>
+
+            <div class="insp-row" id="insp-rotulo-wrap" hidden>
+              <label for="insp-bloco-rotulo">Rótulo da Ponte</label>
+              <input type="text" id="insp-bloco-rotulo" class="studio-input" placeholder="Ex: PONTE, FINAL, CORO…">
+            </div>
+
+            <div class="insp-checks-grid">
+              <label class="insp-check"><input type="checkbox" id="insp-bloco-recuo"> Recuo</label>
+              <label class="insp-check"><input type="checkbox" id="insp-bloco-barra"> Barra Lat.</label>
+              <label class="insp-check"><input type="checkbox" id="insp-bloco-italico"> Itálico</label>
+              <label class="insp-check" title="Forçar início na próxima coluna (2/3 col)"><input type="checkbox" id="insp-bloco-colbreak"> ↪ Próx. Col.</label>
+            </div>
+
+            <!-- POSICIONAMENTO LIVRE & TRANSFORM (ESTILO INDESIGN) -->
+            <div class="insp-divider"></div>
+            <div class="insp-subhead">
+              <span>✥ Posição &amp; Tamanho Livre</span>
+              <button type="button" id="insp-btn-toggle-livre" class="tb-btn tb-xs" title="Alternar entre Fluxo Automático e Posição Livre na folha">Modo Fluxo</button>
+            </div>
+            <div id="insp-transform-box" class="insp-transform-box" hidden>
+              <div class="insp-grid-2">
+                <div class="insp-field">
+                  <label for="insp-free-x">X (mm)</label>
+                  <input type="number" id="insp-free-x" class="studio-input" step="0.5">
+                </div>
+                <div class="insp-field">
+                  <label for="insp-free-y">Y (mm)</label>
+                  <input type="number" id="insp-free-y" class="studio-input" step="0.5">
+                </div>
+                <div class="insp-field">
+                  <label for="insp-free-w">Largura (mm)</label>
+                  <input type="number" id="insp-free-w" class="studio-input" min="15" max="290" step="0.5">
+                </div>
+                <div class="insp-field">
+                  <label for="insp-free-h">Altura mín (mm)</label>
+                  <input type="number" id="insp-free-h" class="studio-input" min="0" max="290" step="0.5" placeholder="Auto">
+                </div>
+              </div>
+              <div class="insp-grid-2" style="margin-top: 4px;">
+                <div class="insp-field">
+                  <label for="insp-free-font">Fonte Bloco (pt)</label>
+                  <input type="number" id="insp-free-font" class="studio-input" min="6" max="36" step="0.5" placeholder="Global">
+                </div>
+                <div class="insp-field">
+                  <label for="insp-free-border">Moldura</label>
+                  <select id="insp-free-border" class="studio-select">
+                    <option value="none">Sem borda</option>
+                    <option value="solid">Linha fina</option>
+                    <option value="thick">Linha grossa</option>
+                    <option value="dashed">Tracejada</option>
+                  </select>
+                </div>
+              </div>
+              <div class="insp-btn-row" style="margin-top: 4px;">
+                <button type="button" id="insp-free-center-x" class="tb-btn tb-xs" style="flex:1;" title="Centralizar bloco horizontalmente na página">↔ Centralizar</button>
+                <button type="button" id="insp-free-front" class="tb-btn tb-xs" title="Trazer para frente">▲ Frente</button>
+                <button type="button" id="insp-free-back" class="tb-btn tb-xs" title="Enviar para trás">▼ Trás</button>
+              </div>
+            </div>
+
+            <div class="insp-divider"></div>
+
+            <!-- Anotação Esquerda -->
+            <div class="insp-subhead">
+              <span>◀ Anotação Esquerda</span>
+              <div class="insp-mini-step">
+                <button type="button" id="insp-esq-size-dec">-</button>
+                <span id="insp-esq-size-val">7.0pt</span>
+                <button type="button" id="insp-esq-size-inc">+</button>
+              </div>
+            </div>
+            <div class="insp-chips">
+              <button type="button" class="insp-chip" data-insp-chip="left" data-val="Solo">Solo</button>
+              <button type="button" class="insp-chip" data-insp-chip="left" data-val="Todos">Todos</button>
+              <button type="button" class="insp-chip" data-insp-chip="left" data-val="Coro">Coro</button>
+              <button type="button" class="insp-chip" data-insp-chip="left" data-val="Mulheres">Mulheres</button>
+              <button type="button" class="insp-chip insp-chip-clear" data-insp-clear="left" title="Limpar">×</button>
+            </div>
+            <textarea id="insp-bloco-esq" class="studio-textarea" rows="2" placeholder="1 linha por verso (ex: Solo / Todos)…"></textarea>
+
+            <!-- Anotação Direita -->
+            <div class="insp-subhead" style="margin-top: 0.45rem;">
+              <span>Anotação Direita ▶</span>
+              <div class="insp-mini-step">
+                <button type="button" id="insp-dir-size-dec">-</button>
+                <span id="insp-dir-size-val">7.0pt</span>
+                <button type="button" id="insp-dir-size-inc">+</button>
+              </div>
+            </div>
+            <div class="insp-chips">
+              <button type="button" class="insp-chip" data-insp-chip="right" data-val="2×">2×</button>
+              <button type="button" class="insp-chip" data-insp-chip="right" data-val="3×">3×</button>
+              <button type="button" class="insp-chip" data-insp-chip="right" data-val="4×">4×</button>
+              <button type="button" class="insp-chip" data-insp-chip="right" data-val="Bis">Bis</button>
+              <button type="button" class="insp-chip insp-chip-clear" data-insp-clear="right" title="Limpar">×</button>
+            </div>
+            <textarea id="insp-bloco-dir" class="studio-textarea" rows="2" placeholder="1 linha por verso (ex: 2× / Bis)…"></textarea>
+
+            <div class="insp-divider"></div>
+
+            <!-- Ações rápidas no bloco -->
+            <div class="insp-actions-grid">
+              <button type="button" id="insp-btn-up" class="tb-btn tb-xs" title="Mover bloco para cima (Alt+↑)">↑ Subir</button>
+              <button type="button" id="insp-btn-down" class="tb-btn tb-xs" title="Mover bloco para baixo (Alt+↓)">↓ Descer</button>
+              <button type="button" id="insp-btn-dup" class="tb-btn tb-xs" title="Duplicar bloco">⎘ Duplicar</button>
+              <button type="button" id="insp-btn-split" class="tb-btn tb-xs" title="Dividir bloco em dois">✂ Dividir</button>
+              <button type="button" id="insp-btn-merge" class="tb-btn tb-xs" title="Unir com o bloco abaixo">⤓ Unir</button>
+              <button type="button" id="insp-btn-del" class="tb-btn tb-xs tb-danger" title="Excluir este bloco">× Excluir</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 2: PÁGINA, PRESETS & MARGENS (mm) -->
+        <details class="insp-section">
+          <summary><span>Página, Presets &amp; Margens</span></summary>
+          <div class="insp-body">
+            <div class="insp-presets-grid">
+              <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a5-classico">◫ A5 Clássico</button>
+              <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a4-grande">▯ A4 Grande</button>
+              <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a5-2col">◫ A5 2 Col</button>
+              <button type="button" class="tb-btn tb-xs preset-btn" data-preset="a4-paisagem-3col">▭ Pais. 3 Col</button>
+            </div>
+
+            <div class="insp-divider"></div>
+            <div class="insp-subhead"><span>Margens Físicas (mm)</span></div>
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="cfg-margin-top-input">Topo</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="m-top" data-dir="-1">-</button>
+                  <input type="number" id="cfg-margin-top-input" min="3" max="35" step="0.5" value="7.1">
+                  <button type="button" data-step="m-top" data-dir="1">+</button>
+                </div>
+              </div>
+              <div class="insp-field">
+                <label for="cfg-margin-bottom-input">Base</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="m-bottom" data-dir="-1">-</button>
+                  <input type="number" id="cfg-margin-bottom-input" min="3" max="35" step="0.5" value="7.1">
+                  <button type="button" data-step="m-bottom" data-dir="1">+</button>
+                </div>
+              </div>
+              <div class="insp-field">
+                <label for="cfg-margin-left-input">Esq. (Espiral)</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="m-left" data-dir="-1">-</button>
+                  <input type="number" id="cfg-margin-left-input" min="3" max="40" step="0.5" value="7.1">
+                  <button type="button" data-step="m-left" data-dir="1">+</button>
+                </div>
+              </div>
+              <div class="insp-field">
+                <label for="cfg-margin-right-input">Direita</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="m-right" data-dir="-1">-</button>
+                  <input type="number" id="cfg-margin-right-input" min="3" max="40" step="0.5" value="7.1">
+                  <button type="button" data-step="m-right" data-dir="1">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="insp-btn-row">
+              <button type="button" id="btn-margem-espiral" class="tb-btn tb-xs">📎 Folga Espiral</button>
+              <button type="button" id="btn-margem-reset" class="tb-btn tb-xs">↺ Padrão</button>
+            </div>
+            <div class="insp-btn-row">
+              <button type="button" id="btn-salvar-preset-padrao" class="tb-btn tb-xs" style="flex:1;">★ Definir Padrão p/ Novos</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 3: TIPOGRAFIA & RITMO FINO -->
+        <details class="insp-section">
+          <summary><span>Tipografia &amp; Ritmo Fino</span></summary>
+          <div class="insp-body">
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="cfg-letter-spacing-input">Espaço Letras (pt)</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="spacing" data-dir="-1">-</button>
+                  <input type="number" id="cfg-letter-spacing-input" min="-1.5" max="6" step="0.2" value="0.0">
+                  <button type="button" data-step="spacing" data-dir="1">+</button>
+                </div>
+              </div>
+              <div class="insp-field">
+                <label for="cfg-comentario-gap-input">Afast. Caixa (mm)</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="comentario-gap" data-dir="-1">-</button>
+                  <input type="number" id="cfg-comentario-gap-input" min="0.5" max="10" step="0.2" value="2.2">
+                  <button type="button" data-step="comentario-gap" data-dir="1">+</button>
+                </div>
+              </div>
+              <div class="insp-field">
+                <label for="cfg-comentario-esq-size-input">Caixa Esq. (pt)</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="comentario-esq" data-dir="-1">-</button>
+                  <input type="number" id="cfg-comentario-esq-size-input" min="4.5" max="16" step="0.5" value="7.0">
+                  <button type="button" data-step="comentario-esq" data-dir="1">+</button>
+                </div>
+              </div>
+              <div class="insp-field">
+                <label for="cfg-comentario-dir-size-input">Caixa Dir. (pt)</label>
+                <div class="insp-stepper">
+                  <button type="button" data-step="comentario-dir" data-dir="-1">-</button>
+                  <input type="number" id="cfg-comentario-dir-size-input" min="4.5" max="16" step="0.5" value="7.0">
+                  <button type="button" data-step="comentario-dir" data-dir="1">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="insp-row" style="margin-top: 0.45rem;">
+              <label for="cfg-v-dist-select">Distribuição Vertical</label>
+              <select id="cfg-v-dist-select" class="studio-select">
+                <option value="top" selected>Alinhar ao Topo (Respeitar Gap)</option>
+                <option value="space-between">Auto-Preencher (Space-Between)</option>
+                <option value="center">Centralizar no Eixo Óptico</option>
+              </select>
+            </div>
+
+            <div class="insp-row">
+              <label for="cfg-align-corpo-select">Alinhamento do Corpo</label>
+              <select id="cfg-align-corpo-select" class="studio-select">
+                <option value="left" selected>Esquerda (Padrão)</option>
+                <option value="center-block">Bloco Centralizado na Página</option>
+              </select>
+            </div>
+
+            <div class="insp-btn-row" style="margin-top: 0.4rem;">
+              <button type="button" id="btn-carregar-fontes-sistema" class="tb-btn tb-xs" style="flex:1;">🔍 Detectar Fontes do Sistema</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 4: METADADOS & TAGS DO HINO -->
+        <details class="insp-section">
+          <summary><span>Metadados &amp; Tags</span></summary>
+          <div class="insp-body">
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="meta-numero-input">Nº / Ordem</label>
+                <input type="text" id="meta-numero-input" class="studio-input" placeholder="015">
+              </div>
+              <div class="insp-field">
+                <label for="meta-tom-input">Tom / Comp.</label>
+                <input type="text" id="meta-tom-input" class="studio-input" placeholder="Bb • 4/4">
+              </div>
+            </div>
+            <div class="insp-row">
+              <label for="meta-titulo-input">Título da Canção</label>
+              <input type="text" id="meta-titulo-input" class="studio-input" placeholder="GRANDIOSO ÉS TU">
+            </div>
+            <div class="insp-row">
+              <label for="meta-autor-input">Autor</label>
+              <input type="text" id="meta-autor-input" class="studio-input" placeholder="Stuart K. Hine">
+            </div>
+            <div class="insp-row">
+              <label for="meta-interprete-input">Intérprete / Grupo</label>
+              <input type="text" id="meta-interprete-input" class="studio-input" placeholder="Hino Tradicional">
+            </div>
+            <div class="insp-row">
+              <label for="meta-tags-input">Tags (vírgula)</label>
+              <input type="text" id="meta-tags-input" class="studio-input" placeholder="Adoração, Ceia, Coral…">
+            </div>
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="meta-rodape-esq-input">Rodapé Esq.</label>
+                <input type="text" id="meta-rodape-esq-input" class="studio-input" placeholder="Auto (Título)">
+              </div>
+              <div class="insp-field">
+                <label for="meta-rodape-dir-input">Rodapé Dir.</label>
+                <input type="text" id="meta-rodape-dir-input" class="studio-input" placeholder="Auto (#Nº)">
+              </div>
+            </div>
+            <div class="insp-row">
+              <label for="meta-rodape-centro-input">Rodapé Centro</label>
+              <input type="text" id="meta-rodape-centro-input" class="studio-input" placeholder="Opcional (ex: Igreja, Hinário, Data…)">
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ======================================================================== -->
+  <!-- 4. BARRA DE STATUS INFERIOR (ESTILO INDESIGN — 28px)                     -->
+  <!-- ======================================================================== -->
+  <footer class="studio-statusbar no-print">
+    <div class="sb-left">
+      <button type="button" id="btn-sb-toggle-left" class="sb-btn" title="Mostrar/Ocultar Acervo">◧ Acervo</button>
+      <span class="sb-sep"></span>
+      <span id="stage-paper-badge" class="sb-info">A5 DUPLO • 2× 148.5×210mm</span>
+      <span class="sb-sep"></span>
+      <span id="stage-occupancy-badge" class="sb-occ">Ocupação: --%</span>
+      <span class="sb-sep"></span>
+      <span id="sb-blocks-count" class="sb-info">Blocos: 0</span>
+    </div>
+
+    <div class="sb-right">
+      <button type="button" id="btn-stage-guides" class="sb-btn" aria-pressed="false" title="Mostrar/Ocultar guias de margem (não imprimíveis)">⊞ Guias</button>
+      <div class="sb-zoom-group" role="group" aria-label="Controle de Zoom">
+        <button type="button" id="btn-sb-zoom-out" class="sb-btn" title="Reduzir Zoom (Ctrl+-)">−</button>
+        <select id="stage-zoom-select" class="sb-zoom" title="Zoom de visualização da folha (25% a 300%)">
+          <option value="auto" selected>Ajustar</option>
+          <option value="fit-width">Largura</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="1.75">175%</option>
+          <option value="2">200%</option>
+          <option value="2.5">250%</option>
+          <option value="3">300%</option>
+        </select>
+        <button type="button" id="btn-sb-zoom-in" class="sb-btn" title="Ampliar Zoom (Ctrl++)">+</button>
+      </div>
+      <button type="button" id="btn-editorial-focus" class="sb-btn" aria-pressed="false" title="Ocultar painéis laterais (Tab)">⛶ Foco</button>
+      <span class="sb-sep"></span>
+      <button type="button" id="btn-sb-layers" class="sb-btn" title="Abrir Painel de Camadas (F7)">📚 Camadas</button>
+      <button type="button" id="btn-sb-toggle-right" class="sb-btn" title="Mostrar/Ocultar Inspetor">Inspetor ◨</button>
+    </div>
+  </footer>
+
+  <!-- ======================================================================== -->
+  <!-- 5. MODAL: COLAGEM INTELIGENTE DE LETRA BRUTA                             -->
+  <!-- ======================================================================== -->
+  <div id="modal-colagem" class="swiss-modal-gate no-print" role="dialog" aria-modal="true" aria-labelledby="modal-colagem-title" hidden>
+    <div class="swiss-modal-card swiss-modal-card-wide">
+      <div class="modal-card-header">
+        <div class="modal-head-row">
+          <div>
+            <span class="swiss-badge">IMPORTAÇÃO RÁPIDA</span>
+            <h3 id="modal-colagem-title">COLAR LETRA INTELIGENTE</h3>
+            <p class="modal-subtitle">Linhas em branco viram blocos. Prefixos [R], Refrão: ou Coro: viram refrões automaticamente.</p>
+          </div>
+          <button type="button" id="btn-fechar-modal-colagem" class="tb-btn tb-xs">✕ Fechar</button>
+        </div>
+      </div>
+      <div class="modal-card-body">
+        <textarea id="textarea-colagem-bruta" class="studio-textarea" rows="11" placeholder="Cole a letra completa aqui (mesmo vinda de sites de cifra)…"></textarea>
+        <div class="colagem-modal-checks">
+          <label class="insp-check"><input type="checkbox" id="check-auto-numerar-estrofes" checked> Numerar estrofes automaticamente (1, 2, 3…)</label>
+          <label class="insp-check"><input type="checkbox" id="check-higienizar-colagem" checked> Higienizar texto (remover cifras soltas, [Intro], URLs e espaços extras)</label>
+        </div>
+      </div>
+      <div class="modal-card-footer">
+        <button type="button" id="btn-cancelar-colagem" class="tb-btn">Cancelar</button>
+        <button type="button" id="btn-processar-colagem" class="tb-btn tb-primary">⚡ Distribuir na Folha</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- 6. MODAL DE LOGIN                                                        -->
+  <!-- ======================================================================== -->
+  <div id="modal-login" class="swiss-modal-gate no-print" role="dialog" aria-modal="true" aria-labelledby="modal-login-title" hidden>
+    <div class="swiss-modal-card auth-modal-card">
+      <div class="modal-card-header">
+        <span class="swiss-badge">ACESSO RESTRITO</span>
+        <h3 id="modal-login-title">LOGIN • MATRIZ LÍRICA STUDIO</h3>
+        <p class="modal-subtitle">Sistema Editorial de Hinário P&amp;B</p>
+      </div>
+
+      <form id="form-login" class="modal-card-body" novalidate>
+        <div id="login-feedback" class="auth-feedback" hidden></div>
+
+        <div class="insp-row">
+          <label for="login-username-input">Usuário</label>
+          <input type="text" id="login-username-input" class="studio-input" placeholder="ex: douglas" autocomplete="username" required>
+        </div>
+
+        <div class="insp-row">
+          <label for="login-password-input">Senha</label>
+          <div class="password-input-wrap">
+            <input type="password" id="login-password-input" class="studio-input" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="tb-btn tb-xs" id="btn-toggle-login-pass" title="Ver / Ocultar Senha">👁</button>
+          </div>
+        </div>
+
+        <div class="modal-card-footer" style="padding: 0.8rem 0 0; border-top: none;">
+          <button type="submit" id="btn-submeter-login" class="tb-btn tb-primary" style="width: 100%; padding: 0.55rem;">
+            ENTRAR NO STUDIO ➔
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- 7. MODAL DE CONTA & USUÁRIOS                                             -->
+  <!-- ======================================================================== -->
+  <div id="modal-conta" class="swiss-modal-gate no-print" role="dialog" aria-modal="true" aria-labelledby="modal-conta-title" hidden>
+    <div class="swiss-modal-card swiss-modal-card-wide">
+      <div class="modal-card-header">
+        <div class="modal-head-row">
+          <div>
+            <span class="swiss-badge">SEGURANÇA &amp; ACESSO</span>
+            <h3 id="modal-conta-title">GERENCIAR CONTA &amp; USUÁRIOS</h3>
+            <p class="modal-subtitle">Sessão conectada: <strong id="modal-current-user-name">douglas</strong></p>
+          </div>
+          <button type="button" id="btn-fechar-modal-conta" class="tb-btn tb-xs">✕ Fechar</button>
+        </div>
+      </div>
+
+      <div class="modal-card-body">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn is-active" id="tab-btn-minha-senha" data-auth-pane="auth-pane-senha">1. Minha Senha</button>
+          <button type="button" class="auth-tab-btn" id="tab-btn-gerenciar-usuarios" data-auth-pane="auth-pane-usuarios">2. Gerenciar Usuários</button>
+        </div>
+
+        <div id="auth-pane-senha" class="auth-pane is-active">
+          <div id="senha-feedback" class="auth-feedback" hidden></div>
+          <form id="form-alterar-senha">
+            <div class="insp-row">
+              <label for="input-senha-atual">Senha Atual</label>
+              <input type="password" id="input-senha-atual" class="studio-input" autocomplete="current-password" required>
+            </div>
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="input-nova-senha">Nova Senha (mín. 4)</label>
+                <input type="password" id="input-nova-senha" class="studio-input" autocomplete="new-password" required>
+              </div>
+              <div class="insp-field">
+                <label for="input-confirma-nova-senha">Confirmar Nova Senha</label>
+                <input type="password" id="input-confirma-nova-senha" class="studio-input" autocomplete="new-password" required>
+              </div>
+            </div>
+            <div style="margin-top: 0.7rem;">
+              <button type="submit" id="btn-salvar-nova-senha" class="tb-btn tb-primary">✓ Atualizar Minha Senha</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="auth-pane-usuarios" class="auth-pane" hidden>
+          <div id="usuarios-feedback" class="auth-feedback" hidden></div>
+          <form id="form-criar-usuario" style="margin-bottom: 0.9rem;">
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="input-novo-usuario-nome">Novo Usuário</label>
+                <input type="text" id="input-novo-usuario-nome" class="studio-input" placeholder="ex: cantor_novo" autocomplete="off" required>
+              </div>
+              <div class="insp-field">
+                <label for="input-novo-usuario-senha">Senha (mín. 4)</label>
+                <input type="password" id="input-novo-usuario-senha" class="studio-input" autocomplete="new-password" required>
+              </div>
+            </div>
+            <div style="margin-top: 0.55rem;">
+              <button type="submit" id="btn-criar-usuario-submit" class="tb-btn tb-primary">+ Cadastrar Usuário</button>
+            </div>
+          </form>
+          <div id="lista-usuarios-mount" class="usuarios-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- 8. MODAL DE IMPORTAÇÃO DE BACKUP JSON                                    -->
+  <!-- ======================================================================== -->
+  <div id="modal-backup-import" class="swiss-modal-gate no-print" role="dialog" aria-modal="true" aria-labelledby="modal-import-title" hidden>
+    <div class="swiss-modal-card">
+      <div class="modal-card-header">
+        <span class="swiss-badge">PORTABILIDADE DE DADOS</span>
+        <h3 id="modal-import-title">IMPORTAR BACKUP JSON NO SQLITE</h3>
+        <p class="modal-subtitle">Restauração atômica com transação segura</p>
+      </div>
+
+      <div class="modal-card-body">
+        <div class="insp-row">
+          <label for="import-file-input">Arquivo de backup (.json)</label>
+          <input type="file" id="import-file-input" class="studio-input" accept=".json,application/json">
+        </div>
+
+        <div id="import-preview-box" class="import-preview-box" hidden>
+          <div class="import-preview-stat"><span>Músicas / Hinos encontrados:</span><strong id="import-stat-count">0</strong></div>
+          <div class="import-preview-stat"><span>Data do backup:</span><strong id="import-stat-date">-</strong></div>
+        </div>
+
+        <div class="import-mode-options">
+          <label class="radio-card">
+            <input type="radio" name="import_mode_choice" value="mesclar" checked>
+            <div><strong>Mesclar com acervo atual (Recomendado)</strong><p>Atualiza existentes e adiciona novos sem apagar o restante.</p></div>
+          </label>
+          <label class="radio-card danger-card">
+            <input type="radio" name="import_mode_choice" value="substituir">
+            <div><strong>Substituir acervo inteiro</strong><p>Apaga o banco atual e restaura apenas este arquivo.</p></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-card-footer">
+        <button type="button" id="btn-cancelar-import" class="tb-btn">Cancelar</button>
+        <button type="button" id="btn-executar-import" class="tb-btn tb-primary" disabled>Executar Importação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- 9. PAINEL FLUTUANTE NÃO-MODAL: CABEÇALHO & RODAPÉ DINÂMICOS              -->
+  <!-- ======================================================================== -->
+  <dialog id="dialog-cabecalho-rodape" popover="manual" class="hf-studio-dialog no-print" aria-labelledby="hf-dialog-title">
+    <div class="hf-dialog-header">
+      <div>
+        <span class="swiss-badge">DESIGN DINÂMICO</span>
+        <h2 id="hf-dialog-title">Cabeçalho &amp; Rodapé</h2>
+      </div>
+      <button type="button" id="btn-hf-close" class="tb-btn tb-xs" popovertarget="dialog-cabecalho-rodape" popovertargetaction="hide" aria-label="Fechar painel de cabeçalho e rodapé">✕</button>
+    </div>
+
+    <div class="hf-tabs" role="tablist" aria-label="Escolher cabeçalho ou rodapé">
+      <button type="button" class="hf-tab-btn is-active" id="hf-tab-header" data-hf-tab="header" role="tab" aria-selected="true">⬆ Cabeçalho</button>
+      <button type="button" class="hf-tab-btn" id="hf-tab-footer" data-hf-tab="footer" role="tab" aria-selected="false">⬇ Rodapé</button>
+    </div>
+
+    <div class="hf-dialog-body">
+      <!-- ABA CABEÇALHO -->
+      <div id="hf-pane-header" class="hf-pane">
+        <div class="hf-toggle-row">
+          <label class="insp-check"><input type="checkbox" id="hf-h-visivel" checked> Mostrar Cabeçalho</label>
+          <button type="button" id="hf-h-livre-btn" class="tb-btn tb-xs" title="Soltar cabeçalho para arrastar e redimensionar livremente na folha">📌 Fixo no Topo</button>
+        </div>
+
+        <div class="cb-pop-section">
+          <span class="cb-pop-label">Estilo Visual (1 clique)</span>
+          <div class="hf-style-grid">
+            <button type="button" class="tb-btn tb-xs hf-h-style-btn" data-h-style="classico">Suíço Clássico</button>
+            <button type="button" class="tb-btn tb-xs hf-h-style-btn" data-h-style="centralizado">Centralizado</button>
+            <button type="button" class="tb-btn tb-xs hf-h-style-btn" data-h-style="minimal">Minimalista</button>
+            <button type="button" class="tb-btn tb-xs hf-h-style-btn" data-h-style="caixa">Emoldurado</button>
+            <button type="button" class="tb-btn tb-xs hf-h-style-btn" data-h-style="invertido" style="grid-column: span 2;">■ Faixa Preta P&amp;B (Alto Contraste)</button>
+          </div>
+        </div>
+
+        <div class="cb-pop-grid-2">
+          <div class="cb-pop-section">
+            <span class="cb-pop-label">Alinhamento</span>
+            <div class="tb-seg cb-pop-full-seg">
+              <button type="button" class="tb-btn tb-xs hf-h-align-btn" data-h-align="left" title="Esquerda">⇤</button>
+              <button type="button" class="tb-btn tb-xs hf-h-align-btn" data-h-align="center" title="Centralizar">≡</button>
+              <button type="button" class="tb-btn tb-xs hf-h-align-btn" data-h-align="right" title="Direita">⇥</button>
+            </div>
+          </div>
+          <div class="cb-pop-section">
+            <label class="cb-pop-label" for="hf-h-border">Borda / Moldura</label>
+            <select id="hf-h-border" class="studio-select">
+              <option value="swiss">Suíça (Topo + Base)</option>
+              <option value="bottom">Linha embaixo</option>
+              <option value="double">Linha dupla</option>
+              <option value="box">Caixa fechada</option>
+              <option value="dashed">Tracejada</option>
+              <option value="none">Sem borda</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cb-pop-grid-2">
+          <div class="cb-pop-section">
+            <label class="cb-pop-label" for="hf-h-font">Fonte do Cabeçalho</label>
+            <select id="hf-h-font" class="studio-select">
+              <option value="editorial">Editorial Sans</option>
+              <option value="match">Igual ao Corpo</option>
+              <option value="serif">Serifada Clássica</option>
+              <option value="mono">Monoespaçada</option>
+            </select>
+          </div>
+          <div class="cb-pop-section">
+            <span class="cb-pop-label">Texto</span>
+            <div class="hf-inline-checks">
+              <label class="insp-check"><input type="checkbox" id="hf-h-upper" checked> MAIÚSC.</label>
+              <label class="insp-check"><input type="checkbox" id="hf-h-sub-italic" checked> Sub. Itál.</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cb-pop-grid-2">
+          <div class="insp-field">
+            <label for="hf-h-title-pt">Título (pt)</label>
+            <input type="number" id="hf-h-title-pt" class="studio-input" min="8" max="36" step="0.5">
+          </div>
+          <div class="insp-field">
+            <label for="hf-h-num-pt">Número (pt)</label>
+            <input type="number" id="hf-h-num-pt" class="studio-input" min="8" max="34" step="0.5">
+          </div>
+          <div class="insp-field">
+            <label for="hf-h-sub-pt">Subtítulo (pt)</label>
+            <input type="number" id="hf-h-sub-pt" class="studio-input" min="5.5" max="16" step="0.2">
+          </div>
+          <div class="insp-field">
+            <label for="hf-h-gap-mm">Espaço Abaixo (mm)</label>
+            <input type="number" id="hf-h-gap-mm" class="studio-input" min="0" max="24" step="0.5">
+          </div>
+        </div>
+
+        <div class="cb-pop-section">
+          <span class="cb-pop-label">Elementos Visíveis no Cabeçalho</span>
+          <div class="insp-checks-grid">
+            <label class="insp-check"><input type="checkbox" id="hf-h-show-num" checked> Nº / Ordem</label>
+            <label class="insp-check"><input type="checkbox" id="hf-h-show-tom" checked> Tom / Comp.</label>
+            <label class="insp-check"><input type="checkbox" id="hf-h-show-int" checked> Intérprete</label>
+            <label class="insp-check"><input type="checkbox" id="hf-h-show-aut" checked> Autor</label>
+            <label class="insp-check" style="grid-column: span 2;"><input type="checkbox" id="hf-h-show-extra"> + Linha Extra Livre (editável na folha)</label>
+          </div>
+        </div>
+
+        <div id="hf-h-free-box" class="hf-free-box" hidden>
+          <span class="cb-pop-label">✥ Coordenadas Livres do Cabeçalho (mm)</span>
+          <div class="hf-free-grid-3">
+            <div class="insp-field"><label for="hf-h-x">X</label><input type="number" id="hf-h-x" class="studio-input" step="0.5"></div>
+            <div class="insp-field"><label for="hf-h-y">Y</label><input type="number" id="hf-h-y" class="studio-input" step="0.5"></div>
+            <div class="insp-field"><label for="hf-h-w">Largura</label><input type="number" id="hf-h-w" class="studio-input" min="30" max="290" step="0.5"></div>
+          </div>
+          <button type="button" id="hf-h-center-x" class="tb-btn tb-xs" style="width:100%;">↔ Centralizar Cabeçalho na Página</button>
+        </div>
+      </div>
+
+      <!-- ABA RODAPÉ -->
+      <div id="hf-pane-footer" class="hf-pane" hidden>
+        <div class="hf-toggle-row">
+          <label class="insp-check"><input type="checkbox" id="hf-f-visivel" checked> Mostrar Rodapé</label>
+          <button type="button" id="hf-f-livre-btn" class="tb-btn tb-xs" title="Soltar rodapé para posicionar livremente na folha">📌 Fixo na Base</button>
+        </div>
+
+        <div class="cb-pop-grid-2">
+          <div class="cb-pop-section">
+            <label class="cb-pop-label" for="hf-f-layout">Layout / Alinhamento</label>
+            <select id="hf-f-layout" class="studio-select">
+              <option value="3-col">3 Colunas (Esq | Centro | Dir)</option>
+              <option value="center">Tudo Centralizado</option>
+              <option value="left">Tudo à Esquerda</option>
+              <option value="right">Tudo à Direita</option>
+            </select>
+          </div>
+          <div class="cb-pop-section">
+            <label class="cb-pop-label" for="hf-f-border">Borda / Moldura</label>
+            <select id="hf-f-border" class="studio-select">
+              <option value="thin">Linha fina topo</option>
+              <option value="thick">Linha grossa topo</option>
+              <option value="double">Linha dupla topo</option>
+              <option value="dashed">Tracejada topo</option>
+              <option value="box">Caixa fechada</option>
+              <option value="none">Sem borda</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cb-pop-grid-2">
+          <div class="cb-pop-section">
+            <label class="cb-pop-label" for="hf-f-font">Fonte do Rodapé</label>
+            <select id="hf-f-font" class="studio-select">
+              <option value="mono">Monoespaçada</option>
+              <option value="match">Igual ao Corpo</option>
+              <option value="editorial">Editorial Sans</option>
+              <option value="serif">Serifada Clássica</option>
+            </select>
+          </div>
+          <div class="insp-field">
+            <label for="hf-f-size-pt">Tamanho (pt)</label>
+            <input type="number" id="hf-f-size-pt" class="studio-input" min="5" max="14" step="0.5">
+          </div>
+        </div>
+
+        <div class="cb-pop-grid-2">
+          <div class="insp-field">
+            <label for="hf-f-pad-mm">Afast. Linha (mm)</label>
+            <input type="number" id="hf-f-pad-mm" class="studio-input" min="0" max="12" step="0.5">
+          </div>
+          <div class="cb-pop-section">
+            <span class="cb-pop-label">Estilo</span>
+            <div class="hf-inline-checks">
+              <label class="insp-check"><input type="checkbox" id="hf-f-bold"> <strong>B</strong></label>
+              <label class="insp-check"><input type="checkbox" id="hf-f-italic"> <em>I</em></label>
+              <label class="insp-check"><input type="checkbox" id="hf-f-upper"> AA</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cb-pop-section">
+          <label class="cb-pop-label" for="hf-f-esq">Texto Esquerda (vazio = Auto Título)</label>
+          <input type="text" id="hf-f-esq" class="studio-input" placeholder="Auto (Título do Hino)">
+        </div>
+        <div class="cb-pop-section">
+          <label class="cb-pop-label" for="hf-f-centro">Texto Centro (livre)</label>
+          <input type="text" id="hf-f-centro" class="studio-input" placeholder="Ex: Hinário Oficial • Culto de Domingo">
+        </div>
+        <div class="cb-pop-section">
+          <label class="cb-pop-label" for="hf-f-dir">Texto Direita (vazio = Auto #Nº)</label>
+          <input type="text" id="hf-f-dir" class="studio-input" placeholder="Auto (#Nº)">
+        </div>
+
+        <div id="hf-f-free-box" class="hf-free-box" hidden>
+          <span class="cb-pop-label">✥ Coordenadas Livres do Rodapé (mm)</span>
+          <div class="hf-free-grid-3">
+            <div class="insp-field"><label for="hf-f-x">X</label><input type="number" id="hf-f-x" class="studio-input" step="0.5"></div>
+            <div class="insp-field"><label for="hf-f-y">Y</label><input type="number" id="hf-f-y" class="studio-input" step="0.5"></div>
+            <div class="insp-field"><label for="hf-f-w">Largura</label><input type="number" id="hf-f-w" class="studio-input" min="30" max="290" step="0.5"></div>
+          </div>
+          <button type="button" id="hf-f-center-x" class="tb-btn tb-xs" style="width:100%;">↔ Centralizar Rodapé na Página</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hf-dialog-footer">
+      <button type="button" id="btn-hf-reset" class="tb-btn tb-xs">↺ Restaurar Padrão</button>
+      <button type="button" class="tb-btn tb-primary tb-xs" popovertarget="dialog-cabecalho-rodape" popovertargetaction="hide">✓ Concluir</button>
+    </div>
+  </dialog>
+
+  <!-- INPUT OCULTO PARA ABRIR ARQUIVO EXCLUSIVO .hstudio -->
+  <input type="file" id="hstudio-file-input" accept=".hstudio" hidden>
+
+  <!-- MONTAGEM DE IMPRESSÃO MULTI-PÁGINA PARA LIVRO / PROJETO -->
+  <div id="print-book-mount" class="print-book-mount" aria-hidden="true"></div>
+
+  <!-- ======================================================================== -->
+  <!-- 10. MODAL NATIVO: CRIAR NOVO PROJETO / LIVRO (.hstudio)                  -->
+  <!-- ======================================================================== -->
+  <dialog id="dialog-novo-projeto" class="studio-native-dialog no-print" closedby="any" aria-labelledby="np-dialog-title">
+    <div class="modal-card-header">
+      <div class="modal-head-row">
+        <div>
+          <span class="swiss-badge">ARQUIVO EXCLUSIVO .HSTUDIO</span>
+          <h1 id="np-dialog-title" class="dialog-h1">CRIAR NOVO PROJETO</h1>
+          <p class="modal-subtitle">Salve tudo (livro ou hino, camadas, caixas livres, cabeçalho e rodapé) em um único arquivo.</p>
+        </div>
+        <form method="dialog"><button type="submit" class="tb-btn tb-xs" aria-label="Fechar">✕</button></form>
+      </div>
+    </div>
+
+    <form id="form-novo-projeto" class="modal-card-body">
+      <div class="insp-row">
+        <label for="np-nome-input">Nome do Projeto</label>
+        <input type="text" id="np-nome-input" class="studio-input" placeholder="Ex: ARCA" autocomplete="off" autofocus required>
+        <div class="np-file-tag">Arquivo exclusivo: <strong id="np-filename-preview">ARCA.hstudio</strong></div>
+      </div>
+
+      <div class="insp-row">
+        <span class="cb-pop-label">Tipo de Projeto</span>
+        <div class="import-mode-options">
+          <label class="radio-card">
+            <input type="radio" name="np_tipo" value="livro" checked>
+            <div><strong>📖 Livro / Hinário (Múltiplas Páginas)</strong><p>Reúna vários hinos/páginas ordenados em um único arquivo <code>.hstudio</code>.</p></div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="np_tipo" value="hino">
+            <div><strong>📄 Hino / Documento Único</strong><p>Um único documento completo com todas as camadas e ajustes em 1 arquivo.</p></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="insp-row">
+        <label for="np-origem-select">Começar com</label>
+        <select id="np-origem-select" class="studio-select">
+          <option value="atual" selected>Folha aberta agora na mesa de trabalho</option>
+          <option value="branco">1 página limpa em branco</option>
+          <option value="acervo">Importar todos os hinos do Acervo SQLite</option>
+        </select>
+      </div>
+
+      <div class="insp-row">
+        <label for="np-autor-input">Autor / Igreja / Ministério (opcional)</label>
+        <input type="text" id="np-autor-input" class="studio-input" placeholder="Ex: Ministério de Louvor">
+      </div>
+
+      <div class="modal-card-footer" style="padding: 10px 0 0; background: transparent;">
+        <button type="button" id="btn-cancelar-novo-projeto" class="tb-btn">Cancelar</button>
+        <button type="submit" id="btn-confirmar-novo-projeto" class="tb-btn tb-primary">✓ Criar Projeto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ======================================================================== -->
+  <!-- 11. MODAL NATIVO: ADICIONAR HINOS DO ACERVO AO PROJETO                   -->
+  <!-- ======================================================================== -->
+  <dialog id="dialog-add-from-acervo" class="studio-native-dialog no-print" closedby="any" aria-labelledby="afa-dialog-title">
+    <div class="modal-card-header">
+      <div class="modal-head-row">
+        <div>
+          <span class="swiss-badge">IMPORTAR PARA O PROJETO</span>
+          <h1 id="afa-dialog-title" class="dialog-h1">ADICIONAR DO ACERVO</h1>
+          <p class="modal-subtitle">Marque os hinos que deseja incluir como páginas no projeto aberto.</p>
+        </div>
+        <form method="dialog"><button type="submit" class="tb-btn tb-xs" aria-label="Fechar">✕</button></form>
+      </div>
+    </div>
+
+    <div class="modal-card-body">
+      <div id="afa-list-mount" class="afa-list"></div>
+    </div>
+
+    <div class="modal-card-footer">
+      <button type="button" id="btn-afa-cancel" class="tb-btn">Cancelar</button>
+      <button type="button" id="btn-afa-confirm" class="tb-btn tb-primary">+ Adicionar Selecionados</button>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================== -->
+  <!-- 12. MODAL NATIVO: CONFIRMAÇÃO AO FECHAR PROJETO / ARQUIVO ÚNICO          -->
+  <!-- ======================================================================== -->
+  <dialog id="dialog-confirm-close" class="studio-native-dialog no-print" aria-labelledby="cc-dialog-title">
+    <div class="modal-card-header">
+      <span id="cc-badge" class="swiss-badge">FECHAR DOCUMENTO</span>
+      <h1 id="cc-dialog-title" class="dialog-h1">Deseja salvar antes de fechar?</h1>
+      <p id="cc-dialog-subtitle" class="modal-subtitle">Escolha se deseja salvar suas alterações ou fechar sem salvar.</p>
+    </div>
+
+    <form method="dialog" class="modal-card-body">
+      <div id="cc-summary-box" class="cc-summary-box"></div>
+
+      <div class="cc-actions-stack">
+        <button type="submit" id="btn-cc-save-primary" value="save-primary" class="tb-btn tb-primary">💾 Salvar e Fechar</button>
+        <button type="submit" id="btn-cc-save-secondary" value="save-secondary" class="tb-btn tb-accent">☁ Salvar no Servidor e Fechar</button>
+        <div class="cc-actions-bottom">
+          <button type="submit" id="btn-cc-discard" value="discard" class="tb-btn tb-danger">Não Salvar (Fechar)</button>
+          <button type="submit" id="btn-cc-cancel" value="cancel" class="tb-btn" autofocus>Cancelar</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- TOAST -->
+  <div id="toast-notification" class="swiss-toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=2.3.7"></script>
+</body>
+</html>
