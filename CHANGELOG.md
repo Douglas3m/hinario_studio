@@ -1,5 +1,14 @@
 # Changelog — Hinário Studio
 
+## [2.3.8] — 2026-12-01
+
+### Correções de Estabilidade & Performance (Desktop Windows)
+- **Correção crítica de travamento no `pywebview`:** atributo `window` do bridge `DesktopJsApi` tornado privado (`_window`), eliminando recursão infinita na árvore WinForms/COM (`AccessibilityObject`) e erros `InvalidCastException` cross-thread na inicialização.
+- **Diálogo nativo *Salvar `.hstudio`* na thread STA:** `WinForms.SaveFileDialog` agora é invocado diretamente na thread de UI via `form.Invoke`, evitando bloqueios ao salvar projetos.
+- **Servidor HTTP local e WebView2 estáveis:** `StudioHTTPServer` com `daemon_threads`, timeout de socket, `Connection: close` e proteção contra quedas de conexão; cache persistente do WebView2 em `%LOCALAPPDATA%\HinarioStudio\webview_cache`; `PRAGMA wal_checkpoint(TRUNCATE)` ao encerrar.
+- **Fluidez na digitação e zoom:** debounce de salvamento de rascunho (`scheduleDraftSave`), throttle via `requestAnimationFrame` no espelhamento da Cópia 2 (`scheduleMirrorCopy2`) e guarda contra loops de `ResizeObserver`.
+- **Atualização limpa no instalador:** encerra instâncias antigas de `HinarioStudio.exe` antes de substituir o executável.
+
 ## [2.3.7] — 2026-12-01
 
 ### Novidades Principais

@@ -1,6 +1,6 @@
 {
   "name": "hinario_studio",
-  "version": "2.3.7",
+  "version": "2.3.8",
   "description": "Hinário Studio — Editor Editorial P&B estilo InDesign com Camadas, Caixas Livres, Cabeçalho/Rodapé Dinâmicos e Projetos Exclusivos .hstudio",
   "main": "server.js",
   "scripts": {

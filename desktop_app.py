@@ -20,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "Hinário Studio"
-APP_VERSION = "2.3.7"
+APP_VERSION = "2.3.8"
 
 # Guard stdout/stderr in PyInstaller --windowed mode
 if sys.stdout is None:
@@ -147,10 +147,12 @@ class StudioDatabase:
     def __init__(self, db_path: str):
         self.db_path = db_path
         self.lock = threading.Lock()
-        self.conn = sqlite3.connect(db_path, check_same_thread=False)
+        self.conn = sqlite3.connect(db_path, timeout=15.0, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         with self.lock:
+            self.conn.execute("PRAGMA busy_timeout = 10000;")
             self.conn.execute("PRAGMA journal_mode = WAL;")
+            self.conn.execute("PRAGMA synchronous = NORMAL;")
             self.conn.execute("PRAGMA foreign_keys = ON;")
             with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
                 self.conn.executescript(f.read())
@@ -209,28 +211,60 @@ class StudioDatabase:
 
     def close(self):
         with self.lock:
+            try:
+                self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+            except Exception:
+                pass
             self.conn.close()
+
+
+class StudioHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 64
 
 
 def make_handler(db: StudioDatabase, initial_file_holder: dict):
     class StudioHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        timeout = 10
+
+        def setup(self):
+            super().setup()
+            try:
+                self.connection.settimeout(10.0)
+            except Exception:
+                pass
+
+        def handle(self):
+            try:
+                super().handle()
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError, OSError):
+                pass
 
         def log_message(self, format, *args):
             pass
 
+        def _safe_write(self, data: bytes):
+            try:
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+                pass
+
         def _send_json(self, status: int, data, extra_headers: dict | None = None):
             raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+            self.close_connection = True
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Connection", "close")
             self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
             self.send_header("Access-Control-Allow-Origin", "*")
             if extra_headers:
                 for k, v in extra_headers.items():
                     self.send_header(k, v)
             self.end_headers()
-            self.wfile.write(raw)
+            self._safe_write(raw)
 
         def _read_json(self) -> dict:
             length = int(self.headers.get("Content-Length") or "0")
@@ -242,9 +276,11 @@ def make_handler(db: StudioDatabase, initial_file_holder: dict):
             return json.loads(raw.decode("utf-8"))
 
         def do_OPTIONS(self):
+            self.close_connection = True
             self.send_response(204)
+            self.send_header("Connection", "close")
             self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
             self.end_headers()
 
@@ -253,6 +289,12 @@ def make_handler(db: StudioDatabase, initial_file_holder: dict):
 
         def do_POST(self):
             self._handle("POST")
+
+        def do_PUT(self):
+            self._handle("PUT")
+
+        def do_PATCH(self):
+            self._handle("PATCH")
 
         def do_DELETE(self):
             self._handle("DELETE")
@@ -594,22 +636,26 @@ def make_handler(db: StudioDatabase, initial_file_holder: dict):
                 rel = pathname.lstrip("/") or "index.html"
                 safe_rel = os.path.normpath(rel).lstrip("\\/")
                 if safe_rel.startswith(".."):
+                    self.close_connection = True
                     self.send_error(403)
                     return
                 full_path = os.path.join(PUBLIC_DIR, safe_rel)
                 if not os.path.abspath(full_path).startswith(os.path.abspath(PUBLIC_DIR)) or not os.path.isfile(full_path):
+                    self.close_connection = True
                     self.send_error(404)
                     return
                 ext = os.path.splitext(full_path)[1].lower()
                 ctype = MIME_MAP.get(ext) or mimetypes.guess_type(full_path)[0] or "application/octet-stream"
                 with open(full_path, "rb") as f:
                     data = f.read()
+                self.close_connection = True
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
                 self.send_header("Content-Length", str(len(data)))
+                self.send_header("Connection", "close")
                 self.send_header("Cache-Control", "no-cache")
                 self.end_headers()
-                self.wfile.write(data)
+                self._safe_write(data)
             except Exception as exc:
                 self._send_json(500, {"error": f"Erro interno: {exc}"})
 
@@ -617,23 +663,53 @@ def make_handler(db: StudioDatabase, initial_file_holder: dict):
 
 
 class DesktopJsApi:
+    """Exposed JS bridge. Keep window reference private (_window) so pywebview never serializes WinForms/COM internals."""
+
     def __init__(self):
-        self.window = None
+        self._window = None
 
     def save_hstudio_dialog(self, suggested_name: str, content: str) -> dict:
         import webview
-        if not self.window:
+
+        if not self._window:
             return {"cancelled": True}
         try:
-            dialog_type = getattr(getattr(webview, "FileDialog", None), "SAVE", None) or webview.SAVE_DIALOG
-            result = self.window.create_file_dialog(
-                dialog_type,
-                save_filename=suggested_name,
-                file_types=("Projeto Hinário Studio (*.hstudio)",),
-            )
-            if not result:
+            target = None
+            # Run WinForms SaveFileDialog on the WinForms STA UI thread to avoid cross-thread deadlocks
+            try:
+                from System import Func, Object
+                import System.Windows.Forms as WinForms
+                from webview.platforms.winforms import BrowserView
+
+                form = BrowserView.instances.get(self._window.uid)
+                if form is not None:
+                    def _show_on_ui():
+                        dlg = WinForms.SaveFileDialog()
+                        dlg.Filter = "Projeto Hinário Studio (*.hstudio)|*.hstudio|Todos os arquivos (*.*)|*.*"
+                        dlg.DefaultExt = "hstudio"
+                        dlg.AddExtension = True
+                        dlg.RestoreDirectory = True
+                        dlg.FileName = suggested_name
+                        if dlg.ShowDialog(form) == WinForms.DialogResult.OK:
+                            return str(dlg.FileName)
+                        return ""
+
+                    selected = form.Invoke(Func[Object](_show_on_ui))
+                    target = str(selected) if selected else None
+                else:
+                    raise RuntimeError("BrowserView form unavailable")
+            except Exception:
+                dialog_type = getattr(getattr(webview, "FileDialog", None), "SAVE", None) or webview.SAVE_DIALOG
+                result = self._window.create_file_dialog(
+                    dialog_type,
+                    save_filename=suggested_name,
+                    file_types=("Projeto Hinário Studio (*.hstudio)",),
+                )
+                if result:
+                    target = result[0] if isinstance(result, (list, tuple)) else str(result)
+
+            if not target:
                 return {"cancelled": True}
-            target = result[0] if isinstance(result, (list, tuple)) else str(result)
             if not target.lower().endswith(".hstudio"):
                 target += ".hstudio"
             with open(target, "w", encoding="utf-8", newline="") as f:
@@ -647,7 +723,7 @@ def run_smoke_test() -> int:
     with tempfile.TemporaryDirectory(prefix="hinario_smoke_") as tmpdir:
         db = StudioDatabase(os.path.join(tmpdir, "test.sqlite"))
         holder = {}
-        srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(db, holder))
+        srv = StudioHTTPServer(("127.0.0.1", 0), make_handler(db, holder))
         port = srv.server_address[1]
         t = threading.Thread(target=srv.serve_forever, daemon=True)
         t.start()
@@ -780,9 +856,19 @@ def main():
                 pass
             break
 
-    db_path = os.path.join(get_app_data_dir(), "database.sqlite")
+    app_data_dir = get_app_data_dir()
+    db_path = os.path.join(app_data_dir, "database.sqlite")
+    webview_cache_dir = os.path.join(app_data_dir, "webview_cache")
+    os.makedirs(webview_cache_dir, exist_ok=True)
+
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(f"DouglasVieira.HinarioStudio.{APP_VERSION}")
+    except Exception:
+        pass
+
     db = StudioDatabase(db_path)
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(db, initial_holder))
+    srv = StudioHTTPServer(("127.0.0.1", 0), make_handler(db, initial_holder))
     port = srv.server_address[1]
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
@@ -799,10 +885,14 @@ def main():
         background_color="#2b2b2b",
         js_api=api,
     )
-    api.window = win
+    api._window = win
 
     try:
-        start_kwargs = {"gui": "edgechromium"}
+        start_kwargs = {
+            "gui": "edgechromium",
+            "private_mode": False,
+            "storage_path": webview_cache_dir,
+        }
         if os.path.isfile(ICON_PATH):
             start_kwargs["icon"] = ICON_PATH
         try:

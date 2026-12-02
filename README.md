@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="Hinário Studio Logo" width="128" height="128" />
 </p>
 
-<h1 align="center">Hinário Studio (v2.3.7)</h1>
+<h1 align="center">Hinário Studio (v2.3.8)</h1>
 
 <p align="center">
   <strong>Sistema Editorial de Diagramação P&amp;B estilo Adobe InDesign</strong><br/>
@@ -24,10 +24,10 @@
 
 ## Download (Windows 64-bit)
 
-Baixe o **Instalador Oficial Windows** (com atalho na Área de Trabalho, Menu Iniciar, associação nativa de arquivos `.hstudio` e desinstalador integrado no Painel de Controle) na página de **[Releases](../../releases/tag/v2.3.7)**:
+Baixe o **Instalador Oficial Windows** (com atalho na Área de Trabalho, Menu Iniciar, associação nativa de arquivos `.hstudio` e desinstalador integrado no Painel de Controle) na página de **[Releases](../../releases/tag/v2.3.8)**:
 
-- **`HinarioStudio-Setup-2.3.7.exe`** *(Instalador Oficial Windows — Recomendado)*
-- `HinarioStudio-2.3.7-win64-portable.exe` *(Versão portátil sem instalação)*
+- **`HinarioStudio-Setup-2.3.8.exe`** *(Instalador Oficial Windows — Recomendado)*
+- `HinarioStudio-2.3.8-win64-portable.exe` *(Versão portátil sem instalação)*
 - `SHA256SUMS.txt`
 
 > Os dados do acervo e projetos salvos localmente ficam preservados em `%LOCALAPPDATA%\HinarioStudio\database.sqlite`.

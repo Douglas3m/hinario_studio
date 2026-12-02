@@ -6,7 +6,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2.3.7"
+VERSION = "2.3.8"
 APP_NAME_EXE = "HinarioStudio.exe"
 SETUP_NAME = f"HinarioStudio-Setup-{VERSION}"
 DIST_DIR = os.path.join(ROOT, "dist")

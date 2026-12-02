@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import winreg
@@ -17,7 +18,7 @@ import winreg
 from PIL import Image, ImageTk
 
 APP_NAME = "Hinário Studio"
-APP_VERSION = "2.3.7"
+APP_VERSION = "2.3.8"
 PUBLISHER = "Douglas Vieira"
 APP_EXE_NAME = "HinarioStudio.exe"
 
@@ -140,8 +141,29 @@ def perform_install(
     dst_ico = os.path.join(install_dir, "icon.ico")
     dst_png = os.path.join(install_dir, "logo.png")
 
+    # Garante que nenhuma instância antiga de HinarioStudio.exe (e processos filhos) trave a substituição
+    if register_sys:
+        try:
+            CREATE_NO_WINDOW = 0x08000000
+            subprocess.run(
+                ["taskkill", "/F", "/T", "/IM", APP_EXE_NAME],
+                creationflags=CREATE_NO_WINDOW,
+                capture_output=True,
+                timeout=8,
+            )
+            time.sleep(0.4)
+        except Exception:
+            pass
+
     report(30, f"Copiando {APP_EXE_NAME}…")
-    shutil.copy2(PAYLOAD_EXE, dst_exe)
+    for attempt in range(12):
+        try:
+            shutil.copy2(PAYLOAD_EXE, dst_exe)
+            break
+        except PermissionError:
+            if attempt >= 11:
+                raise
+            time.sleep(0.35)
     if os.path.isfile(ICON_ICO):
         shutil.copy2(ICON_ICO, dst_ico)
     if os.path.isfile(LOGO_PNG):

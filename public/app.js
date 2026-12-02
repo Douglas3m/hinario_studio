@@ -283,7 +283,10 @@ function redoHistory() {
   showToast('↷ Refeito');
 }
 
+let _draftSaveTimer = null;
 function saveDraftToLocalStorage() {
+  clearTimeout(_draftSaveTimer);
+  _draftSaveTimer = null;
   if (STATE.isClosed) return;
   try {
     if (STATE.project) syncCurrentSheetIntoProject();
@@ -294,6 +297,12 @@ function saveDraftToLocalStorage() {
       savedAt: Date.now()
     }));
   } catch (_) {}
+}
+
+function scheduleDraftSave(delayMs = 260) {
+  if (STATE.isClosed) return;
+  clearTimeout(_draftSaveTimer);
+  _draftSaveTimer = setTimeout(saveDraftToLocalStorage, delayMs);
 }
 
 function loadDraftFromLocalStorage() {
@@ -803,6 +812,15 @@ function processLyricRawPaste() {
   }
 }
 
+let _mirrorCopy2Raf = null;
+function scheduleMirrorCopy2() {
+  if (_mirrorCopy2Raf !== null) return;
+  _mirrorCopy2Raf = requestAnimationFrame(() => {
+    _mirrorCopy2Raf = null;
+    mirrorCopy2Only();
+  });
+}
+
 // Sincroniza HTML do bloco ativo a partir do DOM editável da Cópia 1
 function syncActiveBlockHtmlFromDom(idx) {
   const blockEl = document.querySelector(`#pagina-copia-1 [data-block-index="${idx}"]`);
@@ -818,9 +836,9 @@ function syncActiveBlockHtmlFromDom(idx) {
       b.html = Array.from(lineSpans).map(sp => sp.innerHTML).join('<br>');
     }
   }
-  mirrorCopy2Only();
+  scheduleMirrorCopy2();
   scheduleHistoryCommit();
-  saveDraftToLocalStorage();
+  scheduleDraftSave();
   requestAnimationFrame(checkPageOverflow);
 }
 
@@ -3644,8 +3662,11 @@ function initOpticalScaleLens() {
   const readout = document.getElementById('cb-zoom-readout');
   if (!wrapper || !sizer || !container || !folha) return;
 
+  let lastAvailW = -1, lastAvailH = -1, lastPhysW = -1, lastPhysH = -1, lastZoomMode = null;
+
   const updateScale = () => {
     if (window.matchMedia && window.matchMedia('print').matches) {
+      lastZoomMode = null;
       STATE.currentZoom = 1;
       container.style.removeProperty('--zoom-palco');
       sizer.style.width = '';
@@ -3657,6 +3678,17 @@ function initOpticalScaleLens() {
     const availH = Math.max(120, wrapper.clientHeight - 64);
     const physW = folha.offsetWidth || (STATE.hino.config.paperMode === 'a4' ? 794 : 1123);
     const physH = folha.offsetHeight || (STATE.hino.config.paperMode === 'a4' ? 1123 : 794);
+
+    if (
+      availW === lastAvailW && availH === lastAvailH &&
+      physW === lastPhysW && physH === lastPhysH &&
+      STATE.zoomMode === lastZoomMode
+    ) {
+      return;
+    }
+    lastAvailW = availW; lastAvailH = availH;
+    lastPhysW = physW; lastPhysH = physH;
+    lastZoomMode = STATE.zoomMode;
 
     let z = 1;
     if (STATE.zoomMode === 'auto') {
@@ -5751,6 +5783,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   window.addEventListener('beforeunload', e => {
+    if (_draftSaveTimer) saveDraftToLocalStorage();
     if (STATE.isDirty) { e.preventDefault(); e.returnValue = ''; }
   });
 

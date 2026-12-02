@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2.3.7"
+VERSION = "2.3.8"
 EXE_NAME = f"HinarioStudio-{VERSION}-win64"
 DIST_DIR = os.path.join(ROOT, "dist")
 BUILD_DIR = os.path.join(ROOT, "build")
